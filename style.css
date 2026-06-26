@@ -1,0 +1,101 @@
+:root {
+  --bg-grad: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%);
+  --card: #1e293b;
+  --card-border: #334155;
+  --accent: #a78bfa;
+  --accent-hover: #8b5cf6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --ok: #4ade80;
+  --ok-bg: rgba(74, 222, 128, 0.12);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 32px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.card__header { text-align: center; margin-bottom: 24px; }
+h1 { font-size: 1.55rem; }
+.subtitle { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+
+.form { display: flex; gap: 12px; margin-bottom: 18px; }
+input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: #0f172a;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus { border-color: var(--accent); }
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1a103d;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+button:hover { background: var(--accent-hover); }
+button:active { transform: scale(.97); }
+
+.resultado {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 14px;
+  transition: all .2s;
+}
+.resultado.ok { background: var(--ok-bg); color: var(--ok); }
+.resultado.erro { background: var(--danger-bg); color: var(--danger); }
+
+.dica { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 16px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+.rodape { color: var(--muted); font-size: .9rem; text-align: center; }
+.rodape a { color: var(--accent); text-decoration: none; }
+.rodape a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .form { flex-direction: column; }
+  .card { padding: 22px; }
+}

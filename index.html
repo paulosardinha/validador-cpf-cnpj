@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de CPF e CNPJ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="card__header">
+      <h1>🔎 Validador de CPF / CNPJ</h1>
+      <p class="subtitle">Verifique a validade de um documento brasileiro</p>
+    </header>
+
+    <form id="form" class="form" autocomplete="off">
+      <label for="doc" class="sr-only">Documento</label>
+      <input type="text" id="doc" name="doc"
+             placeholder="Digite o CPF ou CNPJ" inputmode="numeric" required>
+      <button type="submit" id="btn">Validar</button>
+    </form>
+
+    <section id="resultado" class="resultado" aria-live="polite"></section>
+
+    <p class="dica">11 dígitos = CPF &nbsp;·&nbsp; 14 dígitos = CNPJ</p>
+  </main>
+
+  <footer class="rodape">
+    Desenvolvido por
+    <a href="https://github.com/paulosardinha" target="_blank" rel="noopener">Paulo Sardinha</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
